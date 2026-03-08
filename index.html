@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Tanisha 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Poppins",sans-serif;
+}
+
+body{
+min-height:100vh;
+background:linear-gradient(180deg,#ffd1dc,#ffc0cb);
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+/* Falling Hearts */
+
+.heart{
+position:fixed;
+top:-10%;
+color:rgba(255,92,138,0.6);
+animation:fall linear infinite;
+z-index:1;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+.card{
+position:relative;
+z-index:2;
+width:90%;
+max-width:400px;
+background:rgba(255,255,255,0.35);
+backdrop-filter:blur(10px);
+border-radius:28px;
+padding:30px;
+text-align:center;
+color:#7a1f3d;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+cursor:pointer;
+}
+
+button{
+width:150px;
+padding:12px;
+margin:8px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+}
+
+.yes{
+background:#ff5c8a;
+color:white;
+}
+
+.no{
+background:white;
+color:#ff5c8a;
+}
+
+#message{
+margin-top:18px;
+font-size:16px;
+line-height:1.8;
+white-space:pre-line;
+}
+
+/* Paper style */
+
+.paper-note{
+font-family:'Noto Serif Devanagari',serif;
+background:#fdf6e3;
+padding:20px;
+border-radius:12px;
+box-shadow:
+inset 0 0 15px rgba(0,0,0,0.1),
+0 5px 15px rgba(0,0,0,0.1);
+color:#5a3e2b;
+text-align:left;
+animation:fadeIn 0.8s ease-in-out;
+position:relative;
+}
+
+.paper-note::before{
+content:"";
+position:absolute;
+inset:0;
+background-image:repeating-linear-gradient(
+0deg,
+rgba(0,0,0,0.02) 0px,
+rgba(0,0,0,0.02) 1px,
+transparent 1px,
+transparent 4px
+);
+border-radius:12px;
+pointer-events:none;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:scale(0.95);}
+to{opacity:1;transform:scale(1);}
+}
+
+marquee{
+margin-top:15px;
+font-size:14px;
+color:#7a1f3d;
+font-weight:500;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+<h2 id="title">Hey… 🤍</h2>
+<p id="subtitle">There’s something I want to tell you…</p>
+
+<button id="yesBtn" class="yes" onclick="yesClicked(event)">Tell Me 💕</button>
+<button id="noBtn" class="no" onclick="noClicked(event)">Later 🙈</button>
+
+<div id="message"></div>
+
+<button id="nextBtn" class="yes" style="display:none;" onclick="nextPage(event)">
+Continue 💌
+</button>
+
+</div>
+
+<script>
+
+/* Hearts */
+
+const hearts=["💖","💗","💘","💕","❤️"];
+const heartCount=Math.floor(window.innerWidth/20);
+
+for(let i=0;i<heartCount;i++){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=5+Math.random()*6+"s";
+heart.style.fontSize=14+Math.random()*20+"px";
+heart.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(heart);
+}
+
+let page=0;
+
+function noClicked(e){
+
+e.stopPropagation();
+
+document.getElementById("message").innerText=
+"At least hear me out… 🤍";
+}
+
+function yesClicked(e){
+
+e.stopPropagation();
+
+document.getElementById("yesBtn").style.display="none";
+document.getElementById("noBtn").style.display="none";
+document.getElementById("title").style.display="none";
+document.getElementById("subtitle").style.display="none";
+
+document.getElementById("message").innerText=
+"Just something from my heart 🤍\n\nTap continue 💭👇";
+
+document.getElementById("nextBtn").style.display="inline-block";
+
+page=1;
+}
+
+function nextPage(e){
+
+e.stopPropagation();
+
+if(page===1){
+
+document.getElementById("message").innerText=
+`Hey ssup Tanisha  
+
+Ik we were not dating, but the time we had  
+was honestly the best time for me  
+after my past relationship broke up.  
+
+And I am always grateful towards God  
+that he wrote you in my life  
+at the correct time 🤍`;
+
+page=2;
+
+return;
+}
+
+if(page===2){
+
+document.getElementById("message").innerText=
+`Ik from the past few days  
+the bond is feeling a little misplaced  
+
+and it’s making me feel a little low.  
+
+I know you are upset with me  
+but I really never had any intentions  
+of hurting you.  
+
+Sorry for that 🤍`;
+
+page=3;
+
+return;
+}
+
+if(page===3){
+
+document.getElementById("message").innerText=
+`Still hoping that our magical bond  
+starts again.  
+
+I am completely hoping  
+a little magic happens again  
+
+and I never do anything again  
+that hurts you 🤍`;
+
+page=4;
+
+return;
+}
+
+if(page===4){
+
+document.getElementById("nextBtn").style.display="none";
+
+document.getElementById("message").innerHTML=
+`<div class="paper-note">
+
+Mazha ukadicha modak 🤍  
+
+Hope tu adhicha aikun  
+thoda better feel kela ashil.  
+
+So always remember,  
+tula kadhi pn kay vatla  
+tu mala message karu shaktes.  
+
+And I am always there  
+to listen to your yapping 😅  
+
+Still rooting for us  
+to be in good terms....
+
+</div>
+
+<marquee>
+Ukadicha modak jasta divas ruslela changla nhi disat jara hasat ja 🤍
+</marquee>`;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
